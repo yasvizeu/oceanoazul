@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Oceano Azul Estética | Nova Iguaçu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #f5f1eb;
+      --cream-dark: #ede8e0;
+      --blue-light: #b8cedd;
+      --blue-mid: #7aa5be;
+      --blue-deep: #2d5f7a;
+      --blue-navy: #1a3d52;
+      --text: #2a3a42;
+      --text-soft: #5a7280;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      padding: 18px 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(245, 241, 235, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(184, 206, 221, 0.3);
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 4px 20px rgba(26,61,82,0.08); }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo svg { width: 36px; height: 36px; }
+    .nav-logo-text { display: flex; flex-direction: column; line-height: 1; }
+    .nav-logo-text span:first-child { font-family:'Cormorant Garamond',serif; font-size:15px; font-weight:600; letter-spacing:0.12em; color:var(--blue-navy); text-transform:uppercase; }
+    .nav-logo-text span:last-child { font-size:9px; font-weight:300; letter-spacing:0.25em; color:var(--blue-mid); text-transform:uppercase; margin-top:2px; }
+    .nav-links { display:flex; align-items:center; gap:32px; list-style:none; }
+    .nav-links a { text-decoration:none; font-size:12px; font-weight:400; letter-spacing:0.1em; color:var(--text-soft); text-transform:uppercase; transition:color 0.3s; }
+    .nav-links a:hover { color:var(--blue-deep); }
+    .btn-vip-nav { background:var(--blue-deep); color:var(--white)!important; padding:9px 20px; border-radius:30px; font-size:11px!important; letter-spacing:0.15em!important; transition:background 0.3s!important; }
+    .btn-vip-nav:hover { background:var(--blue-navy)!important; }
+
+    /* HERO */
+    .hero { min-height:100vh; display:grid; grid-template-columns:1fr 1fr; position:relative; overflow:hidden; }
+    .hero-left { display:flex; flex-direction:column; justify-content:center; padding:120px 60px 80px 80px; position:relative; z-index:2; }
+
+    @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+
+    .hero-tag { display:inline-flex; align-items:center; gap:8px; font-size:11px; font-weight:400; letter-spacing:0.2em; text-transform:uppercase; color:var(--blue-mid); margin-bottom:28px; opacity:0; transform:translateY(20px); animation:fadeUp 0.8s ease 0.2s forwards; }
+    .hero-tag::before { content:''; display:block; width:30px; height:1px; background:var(--blue-mid); }
+    .hero h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(52px,6vw,78px); font-weight:400; line-height:1.1; color:var(--blue-navy); margin-bottom:16px; opacity:0; transform:translateY(20px); animation:fadeUp 0.8s ease 0.4s forwards; }
+    .hero h1 em { font-style:italic; color:var(--blue-deep); }
+    .hero-sub { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:300; font-style:italic; color:var(--blue-mid); margin-bottom:24px; opacity:0; transform:translateY(20px); animation:fadeUp 0.8s ease 0.55s forwards; }
+    .hero-desc { font-size:15px; font-weight:300; line-height:1.8; color:var(--text-soft); max-width:420px; margin-bottom:44px; opacity:0; transform:translateY(20px); animation:fadeUp 0.8s ease 0.7s forwards; }
+    .hero-ctas { display:flex; align-items:center; gap:20px; flex-wrap:wrap; opacity:0; transform:translateY(20px); animation:fadeUp 0.8s ease 0.85s forwards; }
+
+    .btn-primary { display:inline-flex; align-items:center; gap:8px; background:var(--blue-deep); color:var(--white); padding:14px 30px; border-radius:50px; font-size:13px; font-weight:400; letter-spacing:0.08em; text-decoration:none; transition:background 0.3s,transform 0.2s; }
+    .btn-primary:hover { background:var(--blue-navy); transform:translateY(-2px); }
+    .btn-secondary { font-size:12px; font-weight:400; letter-spacing:0.1em; color:var(--blue-deep); text-decoration:none; border-bottom:1px solid var(--blue-light); padding-bottom:2px; transition:border-color 0.3s; }
+    .btn-secondary:hover { border-color:var(--blue-deep); }
+
+    .hero-right { position:relative; overflow:hidden; }
+    .hero-img { width:100%; height:100%; object-fit:cover; object-position:center top; }
+    .hero-img-overlay { position:absolute; inset:0; background:linear-gradient(to right,var(--cream) 0%,transparent 20%),linear-gradient(to top,var(--cream) 0%,transparent 30%); }
+
+    /* SCROLL REVEAL */
+    .reveal { opacity:0; transform:translateY(36px); transition:opacity 0.7s ease,transform 0.7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .reveal-d1 { transition-delay:0.1s; }
+    .reveal-d2 { transition-delay:0.2s; }
+    .reveal-d3 { transition-delay:0.3s; }
+    .reveal-d4 { transition-delay:0.4s; }
+
+    /* SHARED */
+    section { padding:100px 80px; }
+    .section-tag { font-size:10px; font-weight:400; letter-spacing:0.25em; text-transform:uppercase; color:var(--blue-mid); display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+    .section-tag::after { content:''; display:block; width:30px; height:1px; background:var(--blue-mid); }
+    .section-title { font-family:'Cormorant Garamond',serif; font-size:clamp(36px,4vw,52px); font-weight:400; line-height:1.2; color:var(--blue-navy); }
+    .section-title em { font-style:italic; color:var(--blue-deep); }
+
+    /* DIFERENCIAIS */
+    .diferenciais { background:var(--white); text-align:center; padding:100px 80px; }
+    .diferenciais .section-tag { justify-content:center; }
+    .diferenciais .section-tag::after { display:none; }
+    .diferenciais .section-tag::before { content:''; display:block; width:30px; height:1px; background:var(--blue-mid); }
+    .diferenciais-subtitle { font-size:15px; font-weight:300; color:var(--text-soft); max-width:500px; margin:16px auto 60px; line-height:1.8; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; max-width:900px; margin:0 auto; }
+    .card { background:var(--cream); border-radius:16px; padding:36px 28px; text-align:center; border:1px solid rgba(184,206,221,0.2); transition:transform 0.3s,box-shadow 0.3s; }
+    .card:hover { transform:translateY(-4px); box-shadow:0 16px 40px rgba(45,95,122,0.08); }
+    .card-icon { width:48px; height:48px; margin:0 auto 20px; color:var(--blue-mid); }
+    .card h3 { font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:500; color:var(--blue-navy); margin-bottom:10px; }
+    .card p { font-size:13px; font-weight:300; color:var(--text-soft); line-height:1.7; }
+
+    /* EXPERIENCIA */
+    .experiencia { display:grid; grid-template-columns:1fr 1fr; gap:0; padding:0; overflow:hidden; }
+    .experiencia-img { position:relative; min-height:500px; }
+    .experiencia-img img { width:100%; height:100%; object-fit:cover; }
+    .experiencia-content { background:var(--cream-dark); padding:80px 70px; display:flex; flex-direction:column; justify-content:center; }
+    .experiencia-content p { font-size:15px; font-weight:300; color:var(--text-soft); line-height:1.9; margin-top:20px; max-width:420px; }
+    .experiencia-content p+p { margin-top:16px; }
+
+    /* SERVICOS */
+    .servicos { background:var(--blue-navy); padding:100px 80px; text-align:center; }
+    .servicos .section-tag { justify-content:center; color:var(--blue-light); }
+    .servicos .section-tag::after { display:none; }
+    .servicos .section-tag::before { content:''; display:block; width:30px; height:1px; background:var(--blue-light); }
+    .servicos .section-title { color:var(--cream); }
+    .servicos .section-title em { color:var(--blue-light); }
+    .servicos-subtitle { font-size:14px; font-weight:300; color:rgba(245,241,235,0.6); margin:16px auto 60px; max-width:460px; }
+
+    .servicos-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; max-width:1000px; margin:0 auto; }
+
+    .servico-item { background:rgba(255,255,255,0.05); padding:28px 20px; border-radius:12px; cursor:pointer; transition:background 0.25s,transform 0.25s; border:1px solid rgba(255,255,255,0.06); }
+    .servico-item:hover { background:rgba(255,255,255,0.12); transform:translateY(-3px); border-color:rgba(184,206,221,0.3); }
+    .servico-dot { width:6px; height:6px; background:var(--blue-light); border-radius:50%; margin:0 auto 14px; }
+    .servico-item h4 { font-family:'Cormorant Garamond',serif; font-size:17px; font-weight:400; color:var(--cream); line-height:1.3; }
+    .servico-hint { font-size:10px; font-weight:300; letter-spacing:0.1em; color:rgba(184,206,221,0.45); margin-top:8px; text-transform:uppercase; }
+
+    /* MODAL */
+    .modal-overlay { position:fixed; inset:0; z-index:1000; background:rgba(26,61,82,0.65); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; padding:24px; opacity:0; pointer-events:none; transition:opacity 0.3s ease; }
+    .modal-overlay.open { opacity:1; pointer-events:all; }
+    .modal { background:var(--white); border-radius:20px; padding:48px 44px; max-width:520px; width:100%; position:relative; transform:translateY(24px) scale(0.97); transition:transform 0.35s ease; box-shadow:0 30px 80px rgba(26,61,82,0.22); max-height:90vh; overflow-y:auto; }
+    .modal-overlay.open .modal { transform:translateY(0) scale(1); }
+    .modal-close { position:absolute; top:16px; right:18px; background:none; border:none; cursor:pointer; color:var(--text-soft); font-size:20px; line-height:1; transition:color 0.2s,background 0.2s; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+    .modal-close:hover { color:var(--blue-deep); background:var(--cream); }
+    .modal-icon { width:52px; height:52px; background:var(--cream); border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:20px; color:var(--blue-mid); }
+    .modal-tag { font-size:10px; font-weight:400; letter-spacing:0.22em; text-transform:uppercase; color:var(--blue-mid); margin-bottom:8px; display:block; }
+    .modal-title { font-family:'Cormorant Garamond',serif; font-size:32px; font-weight:400; color:var(--blue-navy); margin-bottom:20px; }
+    .modal-divider { height:1px; background:var(--cream-dark); margin-bottom:20px; }
+    .modal-desc { font-size:15px; font-weight:300; color:var(--text-soft); line-height:1.85; }
+    .modal-benefits { margin-top:20px; display:flex; flex-direction:column; gap:10px; }
+    .modal-benefit { display:flex; align-items:flex-start; gap:10px; font-size:13px; font-weight:300; color:var(--text-soft); line-height:1.5; }
+    .modal-benefit::before { content:''; display:block; width:6px; height:6px; border-radius:50%; background:var(--blue-light); margin-top:6px; flex-shrink:0; }
+    .modal-cta { margin-top:28px; display:inline-flex; align-items:center; gap:8px; background:var(--blue-deep); color:var(--white); padding:12px 24px; border-radius:50px; font-size:13px; font-weight:400; letter-spacing:0.08em; text-decoration:none; transition:background 0.3s; border:none; cursor:pointer; font-family:'Jost',sans-serif; }
+    .modal-cta:hover { background:var(--blue-navy); }
+
+    /* VIP */
+    .vip { background:var(--cream); padding:100px 80px; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+    .vip-left p { font-size:15px; font-weight:300; color:var(--text-soft); line-height:1.9; margin-top:20px; max-width:440px; }
+    .vip-perks { margin-top:36px; display:flex; flex-direction:column; gap:14px; }
+    .perk { display:flex; align-items:center; gap:14px; font-size:13px; font-weight:400; color:var(--text-soft); }
+    .perk-icon { width:32px; height:32px; background:var(--blue-light); border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--blue-navy); }
+    .vip-right { background:var(--white); border-radius:20px; padding:44px 40px; box-shadow:0 20px 60px rgba(45,95,122,0.1); }
+    .vip-form-title { font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:400; color:var(--blue-navy); margin-bottom:6px; }
+    .vip-form-sub { font-size:13px; font-weight:300; color:var(--text-soft); margin-bottom:28px; }
+    .form-group { margin-bottom:16px; }
+    .form-group input { width:100%; padding:13px 16px; background:var(--cream); border:1px solid rgba(184,206,221,0.4); border-radius:10px; font-family:'Jost',sans-serif; font-size:14px; font-weight:300; color:var(--text); outline:none; transition:border-color 0.3s; }
+    .form-group input:focus { border-color:var(--blue-mid); }
+    .form-group input::placeholder { color:var(--text-soft); opacity:0.6; }
+    .btn-form { width:100%; padding:14px; background:var(--blue-deep); color:var(--white); border:none; border-radius:10px; font-family:'Jost',sans-serif; font-size:14px; font-weight:400; letter-spacing:0.06em; cursor:pointer; transition:background 0.3s; margin-top:8px; }
+    .btn-form:hover { background:var(--blue-navy); }
+    .form-privacy { font-size:11px; color:var(--text-soft); opacity:0.7; text-align:center; margin-top:12px; display:flex; align-items:center; justify-content:center; gap:5px; }
+
+    /* FOOTER */
+    footer { background:var(--blue-navy); padding:60px 80px 36px; color:rgba(245,241,235,0.7); }
+    .footer-top { display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:60px; padding-bottom:40px; border-bottom:1px solid rgba(255,255,255,0.08); }
+    .footer-brand .nav-logo-text span:first-child { color:var(--cream); }
+    .footer-brand .nav-logo-text span:last-child { color:var(--blue-light); }
+    .footer-brand p { font-size:13px; font-weight:300; line-height:1.8; margin-top:16px; color:rgba(245,241,235,0.55); max-width:260px; }
+    .footer-col h4 { font-size:11px; font-weight:400; letter-spacing:0.2em; text-transform:uppercase; color:var(--cream); margin-bottom:18px; }
+    .footer-col ul { list-style:none; }
+    .footer-col ul li { margin-bottom:10px; }
+    .footer-col ul li a { font-size:13px; font-weight:300; color:rgba(245,241,235,0.6); text-decoration:none; transition:color 0.3s; }
+    .footer-col ul li a:hover { color:var(--cream); }
+    .footer-contact-item { display:flex; align-items:center; gap:10px; font-size:13px; font-weight:300; color:rgba(245,241,235,0.6); margin-bottom:10px; }
+    .footer-bottom { padding-top:28px; display:flex; align-items:center; justify-content:space-between; font-size:11px; font-weight:300; color:rgba(245,241,235,0.35); }
+
+    /* MOBILE */
+    @media(max-width:900px) {
+      nav { padding:16px 24px; }
+      .nav-links { display:none; }
+      section { padding:70px 24px; }
+      .hero { grid-template-columns:1fr; min-height:auto; }
+      .hero-left { padding:110px 24px 50px; order:1; }
+      .hero-right { order:0; height:300px; }
+      .hero-img-overlay { background:linear-gradient(to bottom,transparent 0%,var(--cream) 85%); }
+      .diferenciais { padding:70px 24px; }
+      .cards { grid-template-columns:1fr; gap:16px; }
+      .experiencia { grid-template-columns:1fr; }
+      .experiencia-img { min-height:260px; }
+      .experiencia-content { padding:50px 24px; }
+      .experiencia-content p { max-width:100%; }
+      .servicos { padding:70px 24px; }
+      .servicos-grid { grid-template-columns:repeat(2,1fr); gap:10px; }
+      .vip { grid-template-columns:1fr; gap:40px; padding:70px 24px; }
+      .vip-left p { max-width:100%; }
+      .vip-right { padding:32px 24px; }
+      footer { padding:50px 24px 28px; }
+      .footer-top { grid-template-columns:1fr; gap:36px; }
+      .footer-bottom { flex-direction:column; gap:8px; text-align:center; }
+      .modal { padding:36px 22px; }
+      .modal-title { font-size:26px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOnOverlay(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()" aria-label="Fechar">✕</button>
+    <div class="modal-icon" id="modalIcon"></div>
+    <span class="modal-tag" id="modalTag"></span>
+    <h2 class="modal-title" id="modalTitle"></h2>
+    <div class="modal-divider"></div>
+    <p class="modal-desc" id="modalDesc"></p>
+    <div class="modal-benefits" id="modalBenefits"></div>
+    <button class="modal-cta" onclick="agendarServico()">Quero agendar →</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a class="nav-logo" href="#">
+    <svg viewBox="0 0 36 36" fill="none">
+      <circle cx="18" cy="18" r="17" fill="#b8cedd" opacity="0.25" stroke="#7aa5be" stroke-width="1"/>
+      <circle cx="18" cy="16" r="11" fill="url(#wg1)"/>
+      <path d="M7 15c2-2 4 0 6-2s4-2 6 0 4 2 6 0" stroke="#2d5f7a" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+      <path d="M7 18c2-2 4 0 6-2s4-2 6 0 4 2 6 0" stroke="#2d5f7a" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+      <path d="M7 21c2-2 4 0 6-2s4-2 6 0 4 2 6 0" stroke="#2d5f7a" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+      <defs><linearGradient id="wg1" x1="18" y1="5" x2="18" y2="27" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#d6e8f3"/><stop offset="100%" stop-color="#7aa5be"/></linearGradient></defs>
+    </svg>
+    <div class="nav-logo-text"><span>Oceano Azul</span><span>— Estética —</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#experiencia">Experiência</a></li>
+    <li><a href="#vip" class="btn-vip-nav">Lista VIP</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio" style="padding:0;">
+  <div class="hero-left">
+    <span class="hero-tag">Em breve em Nova Iguaçu</span>
+    <h1>Oceano Azul<br><em>Estética</em></h1>
+    <p class="hero-sub">Beleza com leveza.</p>
+    <p class="hero-desc">Um espaço íntimo, acolhedor e pensado para cuidar de você com atenção, calma e experiência.</p>
+    <div class="hero-ctas">
+      <a href="#vip" class="btn-primary">Participar da inauguração <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="#servicos" class="btn-secondary">Ver serviços</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img class="hero-img" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=900&q=80&auto=format&fit=crop" alt="Tratamento estético" />
+    <div class="hero-img-overlay"></div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="diferenciais" id="sobre">
+  <span class="section-tag reveal">Nossa essência</span>
+  <h2 class="section-title reveal reveal-d1">Mais do que estética.<br><em>Um cuidado exclusivo.</em></h2>
+  <p class="diferenciais-subtitle reveal reveal-d2">A Oceano Azul nasce para oferecer uma experiência mais próxima, humana e personalizada. Aqui, cada atendimento é pensado para você.</p>
+  <div class="cards">
+    <div class="card reveal reveal-d1">
+      <svg class="card-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="24" cy="16" r="8"/><path d="M8 40c0-8.8 7.2-16 16-16s16 7.2 16 16" stroke-linecap="round"/></svg>
+      <h3>Atendimento individual</h3>
+      <p>Um momento reservado para você se sentir acolhida, ouvida e cuidada com toda atenção.</p>
+    </div>
+    <div class="card reveal reveal-d2">
+      <svg class="card-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="18" width="32" height="22" rx="3"/><path d="M16 18v-4a8 8 0 0116 0v4" stroke-linecap="round"/><circle cx="24" cy="29" r="3" fill="currentColor" stroke="none" opacity="0.4"/></svg>
+      <h3>Ambiente acolhedor</h3>
+      <p>Um espaço pequeno, bonito e preparado para trazer sensação de calma e bem-estar.</p>
+    </div>
+    <div class="card reveal reveal-d3">
+      <svg class="card-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M24 8c-4 6-12 8-12 16a12 12 0 0024 0c0-8-8-10-12-16z"/><path d="M24 28v6" stroke-linecap="round"/></svg>
+      <h3>Cuidado com leveza</h3>
+      <p>Procedimentos estéticos com atenção, responsabilidade e carinho em cada detalhe.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIÊNCIA -->
+<section class="experiencia" id="experiencia" style="padding:0;">
+  <div class="experiencia-img">
+    <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=800&q=80&auto=format&fit=crop" alt="Experiência Oceano Azul" />
+  </div>
+  <div class="experiencia-content">
+    <span class="section-tag reveal">Experiência Oceano Azul</span>
+    <h2 class="section-title reveal reveal-d1">Aqui você não é<br><em>só mais uma agenda.</em></h2>
+    <p class="reveal reveal-d2">Nosso propósito é criar uma experiência de autocuidado mais íntima e especial. Um lugar para pausar, respirar e cuidar de você por inteiro.</p>
+    <p class="reveal reveal-d3">Enquanto o espaço está sendo preparado, você já pode entrar para a lista VIP e receber novidades da inauguração em primeira mão.</p>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="servicos" id="servicos">
+  <span class="section-tag reveal">O que oferecemos</span>
+  <h2 class="section-title reveal reveal-d1">Tratamentos <em>para o seu corpo e rosto</em></h2>
+  <p class="servicos-subtitle reveal reveal-d2">Toque em qualquer tratamento para saber mais.</p>
+  <div class="servicos-grid">
+    <div class="servico-item reveal reveal-d1" onclick="openModal('drenagem')"><div class="servico-dot"></div><h4>Drenagem Linfática</h4><p class="servico-hint">saiba mais +</p></div>
+    <div class="servico-item reveal reveal-d1" onclick="openModal('massagem-humanizada')"><div class="servico-dot"></div><h4>Massagem Humanizada</h4><p class="servico-hint">saiba mais +</p></div>
+    <div class="servico-item reveal reveal-d1" onclick="openModal('modeladora')"><div class="servico-dot"></div><h4>Massagem Modeladora</h4><p class="servico-hint">saiba mais +</p></div>
+    <div class="servico-item reveal reveal-d1" onclick="openModal('relaxante')"><div class="servico-dot"></div><h4>Massagem Relaxante</h4><p class="servico-hint">saiba mais +</p></div>
+    <div class="servico-item reveal reveal-d2" onclick="openModal('endermoterapia')"><div class="servico-dot"></div><h4>Endermoterapia</h4><p class="servico-hint">saiba mais +</p></div>
+    <div class="servico-item reveal reveal-d2" onclick="openModal('ultrassom')"><div class="servico-dot"></div><h4>Ultrassom Estético</h4><p class="servico-hint">saiba mais +</p></div>
+    <div class="servico-item reveal reveal-d2" onclick="openModal('manta')"><div class="servico-dot"></div><h4>Manta Térmica</h4><p class="servico-hint">saiba mais +</p></div>
+    <div class="servico-item reveal reveal-d2" onclick="openModal('alta-frequencia')"><div class="servico-dot"></div><h4>Alta Frequência</h4><p class="servico-hint">saiba mais +</p></div>
+    <div class="servico-item reveal reveal-d3" onclick="openModal('facial')" style="grid-column:span 2"><div class="servico-dot"></div><h4>Tratamentos Faciais</h4><p class="servico-hint">saiba mais +</p></div>
+    <div class="servico-item reveal reveal-d3" onclick="openModal('limpeza')" style="grid-column:span 2"><div class="servico-dot"></div><h4>Limpeza de Pele</h4><p class="servico-hint">saiba mais +</p></div>
+  </div>
+</section>
+
+<!-- LISTA VIP -->
+<section class="vip" id="vip">
+  <div class="vip-left">
+    <span class="section-tag reveal">Inauguração em setembro</span>
+    <h2 class="section-title reveal reveal-d1">Entre para a<br><em>lista VIP</em></h2>
+    <p class="reveal reveal-d2">Receba as novidades antes de todo mundo e tenha acesso às condições especiais de inauguração.</p>
+    <div class="vip-perks reveal reveal-d3">
+      <div class="perk"><div class="perk-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1l1.5 3 3.5.5-2.5 2.5.5 3.5L7 9l-3 1.5.5-3.5L2 4.5 5.5 4z"/></svg></div>Condições exclusivas de inauguração</div>
+      <div class="perk"><div class="perk-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="2" width="12" height="11" rx="1"/><path d="M1 5h12M4 1v2M10 1v2"/></svg></div>Prioridade na agenda de abertura</div>
+      <div class="perk"><div class="perk-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="6"/><path d="M7 4v3l2 2" stroke-linecap="round"/></svg></div>Convite para a festinha de lançamento</div>
+    </div>
+  </div>
+  <div class="vip-right reveal reveal-d2">
+    <h3 class="vip-form-title">Quero participar</h3>
+    <p class="vip-form-sub">Preencha seus dados para entrar na lista.</p>
+    <div class="form-group"><input type="text" id="nome" placeholder="Seu nome" /></div>
+    <div class="form-group"><input type="tel" id="whatsapp" placeholder="Seu WhatsApp" /></div>
+    <div class="form-group"><input type="text" id="bairro" placeholder="Seu bairro / cidade (opcional)" /></div>
+    <button class="btn-form" onclick="enviarVIP()">Quero participar →</button>
+    <p class="form-privacy"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="5" width="10" height="6" rx="1"/><path d="M3 5V4a3 3 0 016 0v1"/></svg>Seus dados estão seguros conosco.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-logo">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="17" fill="#7aa5be" opacity="0.2" stroke="#7aa5be" stroke-width="1"/>
+          <circle cx="18" cy="16" r="11" fill="url(#wg2)"/>
+          <path d="M7 15c2-2 4 0 6-2s4-2 6 0 4 2 6 0" stroke="#1a3d52" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+          <path d="M7 18c2-2 4 0 6-2s4-2 6 0 4 2 6 0" stroke="#1a3d52" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+          <path d="M7 21c2-2 4 0 6-2s4-2 6 0 4 2 6 0" stroke="#1a3d52" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+          <defs><linearGradient id="wg2" x1="18" y1="5" x2="18" y2="27" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#d6e8f3"/><stop offset="100%" stop-color="#7aa5be"/></linearGradient></defs>
+        </svg>
+        <div class="nav-logo-text"><span>Oceano Azul</span><span>— Estética —</span></div>
+      </div>
+      <p>Um espaço pensado para você se sentir cuidada, acolhida e bonita — em Nova Iguaçu, RJ.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <ul>
+        <li><a href="https://wa.me/5521964731974" class="footer-contact-item" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>(21) 96473-1974</a></li>
+        <li><a href="https://instagram.com/oceanoazulestetica" class="footer-contact-item" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>@oceanoazulestetica</a></li>
+        <li><div class="footer-contact-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Rua Neil Armstrong, 320 — Jardim Paraíso, NI</div></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Siga nas redes</h4>
+      <ul>
+        <li><a href="https://instagram.com/oceanoazulestetica" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://wa.me/5521964731974" target="_blank" rel="noopener">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Oceano Azul Estética. Todos os direitos reservados.</span>
+    <span>Nova Iguaçu · RJ · Brasil</span>
+  </div>
+</footer>
+
+<script>
+const servicos = {
+  drenagem: {
+    tag: 'Corporal', title: 'Drenagem Linfática',
+    icon: '<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 3c-5 4-8 8-8 12a8 8 0 0016 0c0-4-3-8-8-12z" stroke-linecap="round"/><path d="M13 14v5M10 17h6" stroke-linecap="round"/></svg>',
+    desc: 'A drenagem linfática é uma massagem suave e rítmica que estimula o sistema linfático a eliminar toxinas e líquidos retidos no organismo. Realizada com movimentos lentos e precisos, promove a circulação e deixa o corpo mais leve.',
+    benefits: ['Redução do inchaço e retenção de líquidos', 'Melhora a circulação e o sistema imunológico', 'Alivia a sensação de pernas pesadas', 'Indicada para pós-operatório e gestantes']
+  },
+  'massagem-humanizada': {
+    tag: 'Corporal', title: 'Massagem Humanizada',
+    icon: '<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="13" cy="8" r="4"/><path d="M5 22c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke-linecap="round"/></svg>',
+    desc: 'Mais do que uma massagem, é um momento de presença e acolhimento. A técnica humanizada respeita o tempo, o corpo e as necessidades de cada pessoa — com escuta, cuidado e toque consciente. Inclui massagem também no rosto e pés.',
+    benefits: ['Foco no bem-estar emocional além do físico', 'Adaptada ao histórico e sensibilidades de cada cliente', 'Inclui massagem no rosto e nos pés', 'Ideal para quem busca autocuidado completo']
+  },
+  modeladora: {
+    tag: 'Corporal', title: 'Massagem Modeladora',
+    icon: '<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 22c2-3 3-7 5-9s5-2 5 2-3 8-5 9" stroke-linecap="round"/><path d="M13 6v3" stroke-linecap="round"/></svg>',
+    desc: 'A massagem modeladora atua diretamente no contorno corporal, trabalhando a quebra de gordura localizada com manobras específicas e mais intensas. Potencializa os resultados de quem busca definição e forma.',
+    benefits: ['Redução de medidas e gordura localizada', 'Melhora o aspecto da celulite', 'Estimula a circulação e o metabolismo local', 'Resultados potencializados com sessões regulares']
+  },
+  relaxante: {
+    tag: 'Corporal', title: 'Massagem Relaxante',
+    icon: '<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 13c2-4 4-7 7-7s5 3 7 7-2 8-7 8-9-4-7-8z"/><path d="M13 10v3l2 2" stroke-linecap="round"/></svg>',
+    desc: 'Uma pausa para o corpo e para a mente. Movimentos suaves e fluidos liberam a tensão muscular acumulada, reduzem o estresse e proporcionam uma sensação profunda de leveza e bem-estar.',
+    benefits: ['Alívio de tensão muscular e dores', 'Redução do estresse e da ansiedade', 'Melhora a qualidade do sono', 'Sensação de leveza e renovação']
+  },
+  endermoterapia: {
+    tag: 'Corporal', title: 'Endermoterapia',
+    icon: '<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="8" width="18" height="12" rx="3"/><path d="M8 8V6a5 5 0 0110 0v2" stroke-linecap="round"/><circle cx="13" cy="14" r="2"/></svg>',
+    desc: 'Técnica com aparelho de ventosas que realiza movimentos de sucção e rolamento na pele. Trabalha profundamente o tecido conjuntivo, estimulando a circulação, combatendo a celulite e remodelando o corpo.',
+    benefits: ['Combate efetivo à celulite', 'Melhora da elasticidade e firmeza da pele', 'Remodelação do contorno corporal', 'Estimula a produção de colágeno']
+  },
+  ultrassom: {
+    tag: 'Corporal', title: 'Ultrassom Estético',
+    icon: '<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="13" cy="13" r="9"/><circle cx="13" cy="13" r="5"/><circle cx="13" cy="13" r="1.5" fill="currentColor" stroke="none"/><path d="M13 4v2M13 20v2M4 13h2M20 13h2" stroke-linecap="round"/></svg>',
+    desc: 'Ondas sonoras de alta frequência que agem profundamente nos tecidos, promovendo a quebra de gordura localizada, estimulando o colágeno e melhorando a textura da pele de forma não invasiva e indolor.',
+    benefits: ['Redução de gordura localizada', 'Estimula a produção de colágeno', 'Melhora a textura e firmeza da pele', 'Sem dor e sem tempo de recuperação']
+  },
+  manta: {
+    tag: 'Corporal', title: 'Manta Térmica',
+    icon: '<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10h18v10a3 3 0 01-3 3H7a3 3 0 01-3-3V10z"/><path d="M8 10V8a5 5 0 0110 0v2" stroke-linecap="round"/><path d="M10 16h6" stroke-linecap="round"/></svg>',
+    desc: 'A manta térmica promove aquecimento profundo e uniforme do corpo, acelerando o metabolismo, melhorando a circulação e potencializando os efeitos de outros tratamentos realizados na mesma sessão.',
+    benefits: ['Acelera o metabolismo e a queima calórica', 'Potencializa outros tratamentos corporais', 'Elimina toxinas através da transpiração', 'Relaxamento muscular profundo']
+  },
+  'alta-frequencia': {
+    tag: 'Facial & Corporal', title: 'Alta Frequência',
+    icon: '<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13l4-7 4 9 4-11 4 9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    desc: 'Equipamento que emite corrente elétrica de alta frequência para tratar a pele com ação bactericida, cicatrizante e estimulante. Ideal para tratar acne, oleosidade, foliculites e envelhecimento.',
+    benefits: ['Ação antibacteriana e cicatrizante', 'Combate acne e oleosidade excessiva', 'Estimula a circulação local', 'Auxilia no tratamento de queda de cabelo']
+  },
+  facial: {
+    tag: 'Facial', title: 'Tratamentos Faciais',
+    icon: '<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="13" cy="10" r="6"/><path d="M10 10c0-1.7 1.3-3 3-3" stroke-linecap="round"/><path d="M7 20c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke-linecap="round"/></svg>',
+    desc: 'Protocolo completo de cuidados para o rosto, adaptado ao tipo e às necessidades da sua pele. Inclui higienização, esfoliação, tonificação, hidratação e massagem no rosto e nos pés como parte da experiência.',
+    benefits: ['Protocolo personalizado para cada tipo de pele', 'Higienização profunda e hidratação intensa', 'Inclui massagem facial e nos pés', 'Pele mais iluminada, macia e equilibrada']
+  },
+  limpeza: {
+    tag: 'Facial', title: 'Limpeza de Pele',
+    icon: '<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 3c-5 5-7 9-7 13a7 7 0 0014 0c0-4-2-8-7-13z"/><path d="M10 17c.8 1 1.8 1.5 3 1.5s2.2-.5 3-1.5" stroke-linecap="round"/></svg>',
+    desc: 'A limpeza de pele profissional remove impurezas, cravos e células mortas de forma cuidadosa e segura. Essencial para manter a saúde da pele, prevenir envelhecimento precoce e preparar a pele para outros tratamentos.',
+    benefits: ['Remoção de cravos e impurezas profundas', 'Desobstrução dos poros', 'Pele mais saudável, lisa e luminosa', 'Potencializa a absorção de cosméticos']
+  }
+};
+
+function openModal(id) {
+  const s = servicos[id];
+  if (!s) return;
+  document.getElementById('modalIcon').innerHTML = s.icon;
+  document.getElementById('modalTag').textContent = s.tag;
+  document.getElementById('modalTitle').textContent = s.title;
+  document.getElementById('modalDesc').textContent = s.desc;
+  document.getElementById('modalBenefits').innerHTML = s.benefits.map(b => `<div class="modal-benefit">${b}</div>`).join('');
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModalOnOverlay(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+function agendarServico() {
+  const title = document.getElementById('modalTitle').textContent;
+  const msg = `Olá! Gostaria de saber mais sobre ${title} na Oceano Azul Estética 🌊`;
+  window.open(`https://wa.me/5521964731974?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Nav shadow on scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 30);
+});
+
+// VIP form
+function enviarVIP() {
+  const nome = document.getElementById('nome').value.trim();
+  const whatsapp = document.getElementById('whatsapp').value.trim();
+  const bairro = document.getElementById('bairro').value.trim();
+  if (!nome || !whatsapp) { alert('Por favor, preencha seu nome e WhatsApp.'); return; }
+  const msg = `Olá! Quero entrar na lista VIP da inauguração da Oceano Azul Estética 🌊\n\nNome: ${nome}\nWhatsApp: ${whatsapp}${bairro ? '\nBairro/Cidade: ' + bairro : ''}`;
+  window.open(`https://wa.me/5521964731974?text=${encodeURIComponent(msg)}`, '_blank');
+}
+</script>
+</body>
+</html>
